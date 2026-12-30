@@ -13,7 +13,7 @@
   <a href="#что-умеет">Что умеет</a> ·
   <a href="#сервисы">Сервисы</a> ·
   <a href="#установка">Установка</a> ·
-  <a href="#ключи">Ключи</a> ·
+  <a href="#сборка-из-исходников">Сборка</a> ·
   <a href="#клавиши">Клавиши</a>
 </p>
 
@@ -61,47 +61,41 @@
 |:-:|---|---|---|
 | <img src="assets/services/yandex.png" width="24" alt=""> | **Яндекс Музыка** | окно Яндекса, нужен Плюс | Моя волна, чарт, лайки, плейлисты |
 | <img src="assets/services/spotify.png" width="24" alt=""> | **Spotify** | в браузере, Premium или Free | поиск, лайки, плейлисты, AI DJ |
-| <img src="assets/services/soundcloud.png" width="24" alt=""> | **SoundCloud** | своё приложение SoundCloud | лайки, плейлисты; поиск и без входа |
+| <img src="assets/services/soundcloud.png" width="24" alt=""> | **SoundCloud** | в браузере | лайки, плейлисты; поиск и без входа |
 | <img src="assets/services/youtube.png" width="24" alt=""> | **YouTube Music** | не нужен | поиск и миксы |
 
 Для Spotify Free нужен установленный Firefox: звук идёт через веб-плеер.
 
 ## Установка
 
-Готовых сборок пока нет, плеер собирается из исходников. Понадобится
-[Rust](https://rustup.rs) 1.85 или новее. [Ключи](#ключи) лучше вписать до сборки.
+Скачайте свежую версию со страницы [**Releases**](../../releases/latest). Собирать ничего не нужно.
 
 ### macOS
 
-```bash
-brew install mpv yt-dlp ffmpeg
-./build-app.sh
-```
+Нужен Mac на Apple Silicon (M1 и новее).
 
-Приложение появится в `~/Applications`.
+1. Скачайте архив для macOS, распакуйте и перетащите **Untitled Reload** в «Программы».
+2. Через [Homebrew](https://brew.sh) поставьте программы, которые отвечают за звук и скачивание:
+
+   ```bash
+   brew install mpv yt-dlp ffmpeg
+   ```
+
+3. Откройте плеер. Если macOS его не пускает, зайдите в **Системные настройки → Конфиденциальность и безопасность** и нажмите **Всё равно открыть**. Это нужно один раз: у приложения нет платной подписи Apple.
 
 ### Windows
 
-```powershell
-cargo build --release
-```
+1. Скачайте архив для Windows и распакуйте его целиком.
+2. Запустите **Untitled Reload.exe**. Папку `tools` держите рядом с ним: в ней всё для звука и скачивания.
+3. Если появится окно SmartScreen, нажмите **Подробнее → Выполнить в любом случае**.
 
-Положите `mpv.exe`, `yt-dlp.exe` и `ffmpeg.exe` в папку `tools` рядом с программой.
+## Сборка из исходников
 
-<details>
-<summary>Собрать версию для Windows на Mac</summary>
+Нужна, только если хотите менять код. Понадобится [Rust](https://rustup.rs) 1.85 или новее.
 
-```bash
-brew install mingw-w64
-rustup target add x86_64-pc-windows-gnu
-./build-windows.sh
-```
+**1. Скачайте код:** зелёная кнопка **Code → Download ZIP** на этой странице или `git clone`.
 
-</details>
-
-## Ключи
-
-В репозитории нет ни одного ключа. Скопируйте пример и впишите свои:
+**2. Впишите ключи.** В репозитории их нет, нужны свои:
 
 ```bash
 cp keys.env.example keys.env
@@ -130,6 +124,39 @@ cp keys.env.example keys.env
 ```
 
 Папка данных: `~/Library/Application Support/Mono` на macOS, `%APPDATA%\Mono` на Windows.
+
+</details>
+
+**3. Соберите.**
+
+На macOS (сначала `xcode-select --install`, если ещё не ставили):
+
+```bash
+brew install mpv yt-dlp ffmpeg
+./build-app.sh
+```
+
+Приложение появится в `~/Applications`.
+
+На Windows:
+
+```powershell
+cargo build --release
+```
+
+Готовый файл: `target\release\mono.exe`. Рядом с ним создайте папку `tools` и положите туда
+`mpv.exe`, `yt-dlp.exe` и `ffmpeg.exe`.
+
+<details>
+<summary>Собрать версию для Windows на Mac</summary>
+
+```bash
+brew install mingw-w64
+rustup target add x86_64-pc-windows-gnu
+./build-windows.sh
+```
+
+Результат будет в `target/windows`.
 
 </details>
 
