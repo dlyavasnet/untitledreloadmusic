@@ -1,0 +1,485 @@
+# Русский | English | Українська. {} is filled in; a missing part falls back to its pieces.
+Недавно слушали | Recently played | Нещодавно слухали
+Чарт Яндекс Музыки | Yandex Music chart | Чарт Яндекс Музики
+Чарт | Chart | Чарт
+для вас | for you | для вас
+микс по недавнему | mix from recent plays | мікс за нещодавнім
+Рекомендации для вас | Recommended for you | Рекомендації для вас
+Артисты | Artists | Артисти
+Альбомы | Albums | Альбоми
+Артист | Artist | Артист
+Альбом | Album | Альбом
+Релиз | Release | Реліз
+Подборка | Selection | Добірка
+Плейлист | Playlist | Плейлист
+Треки | Tracks | Треки
+Spotify подключён | Spotify connected | Spotify підключено
+сессия браузера не восстановилась. Повторите подключение в настройках. | the browser session was not restored. Connect again in settings. | сесія браузера не відновилася. Підключіть знову в налаштуваннях.
+Не удалось сохранить настройки: {} | Could not save settings: {} | Не вдалося зберегти налаштування: {}
+Spotify DJ недоступен. Включаю общий микс | Spotify DJ is unavailable. Starting the shared mix | Spotify DJ недоступний. Вмикаю спільний мікс
+Трек снова доступен для Вайба | The track can appear in Vibe again | Трек знову доступний для Вайбу
+Не удалось сохранить предпочтение: {} | Could not save the preference: {} | Не вдалося зберегти вподобання: {}
+Не удалось сохранить дизлайк: {} | Could not save the dislike: {} | Не вдалося зберегти дизлайк: {}
+Трек больше не появится в Вайбе | The track will no longer appear in Vibe | Трек більше не з’явиться у Вайбі
+Для общего микса пока нет доступных треков | No tracks available for the shared mix yet | Для спільного міксу поки немає доступних треків
+Моя волна недоступна. Включаю общий микс | My Wave is unavailable. Starting the shared mix | Моя хвиля недоступна. Вмикаю спільний мікс
+Очередь продолжит общий микс | The shared mix will continue the queue | Чергу продовжить спільний мікс
+Очередь закончится после загруженных треков | The queue will end after the loaded tracks | Черга закінчиться після завантажених треків
+Лайк поставлен | Liked | Лайк поставлено
+Лайк снят | Like removed | Лайк знято
+Не удалось сохранить избранное: {} | Could not save favourites: {} | Не вдалося зберегти обране: {}
+Сначала включите трек | Play a track first | Спочатку увімкніть трек
+Текст не найден | Lyrics not found | Текст не знайдено
+Площадка отключена. Включаю общий микс | The service is off. Starting the shared mix | Сервіс вимкнено. Вмикаю спільний мікс
+ДОБРОЕ УТРО | GOOD MORNING | ДОБРОГО РАНКУ
+ДОБРЫЙ ДЕНЬ | GOOD AFTERNOON | ДОБРИЙ ДЕНЬ
+ДОБРЫЙ ВЕЧЕР | GOOD EVENING | ДОБРИЙ ВЕЧІР
+ДОБРОЙ НОЧИ | GOOD NIGHT | ДОБРОЇ НОЧІ
+слушателей в месяц | monthly listeners | слухачів на місяць
+{} слушателей в месяц | {} monthly listeners | {} слухачів на місяць
+{} слушатель в месяц | {} monthly listener | {} слухач на місяць
+{} слушателя в месяц | {} monthly listeners | {} слухачі на місяць
+подписчиков | followers | підписників
+{} млрд | {}B | {} млрд
+{} млн | {}M | {} млн
+{} тыс | {}K | {} тис
+янв | Jan | січ
+фев | Feb | лют
+мар | Mar | бер
+апр | Apr | кві
+мая | May | тра
+июн | Jun | чер
+июл | Jul | лип
+авг | Aug | сер
+сен | Sep | вер
+окт | Oct | жов
+ноя | Nov | лис
+дек | Dec | гру
+Популярное | Popular | Популярне
+Нет популярных треков | No popular tracks | Немає популярних треків
+Свернуть | Show less | Згорнути
+Показать ещё | Show more | Показати ще
+Показать все | Show all | Показати всі
+Синглы и треки | Singles and tracks | Сингли й треки
+нет данных | no data | немає даних
+артиста нет | artist not found | артиста немає
+Для этого сервиса окно входа не нужно | This service needs no sign-in window | Для цього сервісу вікно входу не потрібне
+Вход отменён | Sign-in cancelled | Вхід скасовано
+Вход в Яндекс | Sign in to Yandex | Вхід до Яндекса
+1 · Текст | 1 · Lyrics | 1 · Текст
+2 · Синхронизация | 2 · Sync | 2 · Синхронізація
+3 · Превью | 3 · Preview | 3 · Перегляд
+4 · Публикация | 4 · Publish | 4 · Публікація
+не удалось решить задачу сервера | could not solve the server challenge | не вдалося розв’язати задачу сервера
+нет связи ({}) | no connection ({}) | немає зв’язку ({})
+ошибка {} {} | error {} {} | помилка {} {}
+ошибка {} | error {} | помилка {}
+Подставлен текст из LRCLIB, можно поправить | Lyrics filled in from LRCLIB, you can edit them | Підставлено текст із LRCLIB, можна виправити
+Сначала нажми «Старт» | Press “Start” first | Спочатку натисни «Старт»
+Найти в LRCLIB | Search LRCLIB | Знайти в LRCLIB
+Искать | Search | Шукати
+Ищем… | Searching… | Шукаємо…
+Ищу… | Searching… | Шукаю…
+Ничего не найдено | Nothing found | Нічого не знайдено
+с таймкодами | synced | з таймкодами
+текст | lyrics | текст
+пусто | empty | порожньо
+Текст загружен | Lyrics loaded | Текст завантажено
+Вставь текст песни: каждая строка отдельно | Paste the lyrics, one line per row | Встав текст пісні: кожен рядок окремо
+Перейти к синхронизации → | Go to sync → | Перейти до синхронізації →
+Очистить | Clear | Очистити
+▶ Старт | ▶ Start | ▶ Старт
+▶ Продолжить | ▶ Resume | ▶ Продовжити
+⏸ Пауза | ⏸ Pause | ⏸ Пауза
+▶ Слушать | ▶ Listen | ▶ Слухати
+Отметить строку | Mark line | Позначити рядок
+← Отменить | ← Undo | ← Скасувати
+↺ Сбросить | ↺ Reset | ↺ Скинути
+Space или Enter — отметить  ·  ← — назад  ·  R — заново | Space or Enter: mark  ·  ←: back  ·  R: restart | Space або Enter — позначити  ·  ← — назад  ·  R — спочатку
+С начала | From the start | Спочатку
+Сначала отметь строки на вкладке «Синхронизация» | Mark the lines on the “Sync” tab first | Спочатку познач рядки на вкладці «Синхронізація»
+Название трека | Track title | Назва треку
+Альбом (необязательно) | Album (optional) | Альбом (необов’язково)
+Длительность, секунд | Duration, seconds | Тривалість, секунд
+Опубликовать в LRCLIB | Publish to LRCLIB | Опублікувати в LRCLIB
+Сначала отметь хотя бы 2 строки | Mark at least 2 lines first | Спочатку познач хоча б 2 рядки
+Заполни название, артиста и длительность | Fill in the title, artist and duration | Заповни назву, артиста й тривалість
+Отправляем в LRCLIB, это занимает до минуты… | Sending to LRCLIB, this can take a minute… | Надсилаємо в LRCLIB, це триває до хвилини…
+Скопировать LRC | Copy LRC | Скопіювати LRC
+LRC скопирован | LRC copied | LRC скопійовано
+Сохранить .lrc | Save .lrc | Зберегти .lrc
+Сохранено: {} | Saved: {} | Збережено: {}
+Не удалось сохранить: {} | Could not save: {} | Не вдалося зберегти: {}
+✓ Опубликовано в LRCLIB | ✓ Published to LRCLIB | ✓ Опубліковано в LRCLIB
+Не нравится — исключить из Вайба | Dislike: keep out of Vibe | Не подобається — виключити з Вайбу
+Не нравится | Dislike | Не подобається
+Очередь | Queue | Черга
+далее {} | {} next | далі {}
+Очередь пуста | The queue is empty | Черга порожня
+ДАЛЕЕ | NEXT | ДАЛІ
+АУДИОВЫХОД | AUDIO OUTPUT | АУДІОВИХІД
+Spotify играет в системный выход | Spotify plays to the system output | Spotify грає в системний вихід
+Жанр | Genre | Жанр
+Дата | Date | Дата
+Лицензия | License | Ліцензія
+Источник | Source | Джерело
+Композитор | Composer | Композитор
+Автор музыки | Music by | Автор музики
+Музыка и текст | Music and lyrics | Музика й текст
+Автор текста | Lyricist | Автор тексту
+Автор песни | Songwriter | Автор пісні
+Исполнитель | Performer | Виконавець
+Вокал | Vocals | Вокал
+Продюсер | Producer | Продюсер
+Аранжировщик | Arranger | Аранжувальник
+Сведение | Mixing | Зведення
+Мастеринг | Mastering | Мастеринг
+Звукозапись | Recording | Звукозапис
+Дирижёр | Conductor | Диригент
+Оркестр | Orchestra | Оркестр
+Ремикс | Remix | Ремікс
+Приглашённый исполнитель | Featured artist | Запрошений виконавець
+Нет данных о видео | No data about the video | Немає даних про відео
+ЯНДЕКС | YANDEX | ЯНДЕКС
+неизвестная ошибка | unknown error | невідома помилка
+Некорректная ссылка на трек | Invalid track link | Некоректне посилання на трек
+некорректная ссылка на трек | invalid track link | некоректне посилання на трек
+Сервис не отдал файл | The service did not return a file | Сервіс не віддав файл
+Spotify защищает треки, скачать нельзя | Spotify protects its tracks, they cannot be downloaded | Spotify захищає треки, завантажити не можна
+Spotify защищает треки | Spotify protects its tracks | Spotify захищає треки
+Скачиваю «{}» в {}… | Downloading “{}” as {}… | Завантажую «{}» у {}…
+Сохранено в Загрузки: {} | Saved to Downloads: {} | Збережено в Завантаження: {}
+Не скачалось «{}»: {} | Could not download “{}”: {} | Не завантажилося «{}»: {}
+доступ отклонён, войдите в аккаунт заново | access denied, sign in again | доступ відхилено, увійдіть в акаунт знову
+недоступно из вашего региона (выключите или смените VPN) | not available in your region (turn off or change your VPN) | недоступно у вашому регіоні (вимкніть або змініть VPN)
+Убрать лайк в Untitled | Remove like in Untitled | Прибрати лайк в Untitled
+Поставить лайк в Untitled | Like in Untitled | Поставити лайк в Untitled
+Ждём ответ от | Waiting for | Чекаємо відповідь від
+Разрешить лайки в | Allow likes in | Дозволити лайки в
+Войти в | Sign in to | Увійти в
+Снять лайк в | Remove like in | Зняти лайк в
+Поставить лайк в | Like in | Поставити лайк в
+Играть следующим | Play next | Грати наступним
+Добавить в очередь | Add to queue | Додати в чергу
+Снова предлагать в Вайбе | Suggest in Vibe again | Знову пропонувати у Вайбі
+Лайки на площадках | Likes on services | Лайки на сервісах
+Убрать из очереди | Remove from queue | Прибрати з черги
+Страница трека | Track page | Сторінка треку
+О треке | About the track | Про трек
+Перейти к артисту | Go to artist | Перейти до артиста
+Редактор текста (LRC) | Lyrics editor (LRC) | Редактор тексту (LRC)
+Копировать ссылку | Copy link | Копіювати посилання
+СКАЧАТЬ | DOWNLOAD | ЗАВАНТАЖИТИ
+Яндекс Музыка | Yandex Music | Яндекс Музика
+Яндекс | Yandex | Яндекс
+Продолжить | Continue | Продовжити
+Начать | Start | Почати
+Назад | Back | Назад
+Пропустить | Skip | Пропустити
+Подключи музыку | Connect your music | Підключи музику
+Войди куда хочешь — или пропусти, останется YouTube | Sign in wherever you like, or skip and keep YouTube | Увійди куди хочеш — або пропусти, лишиться YouTube
+Плейлисты и Моя волна | Playlists and My Wave | Плейлисти й Моя хвиля
+Медиатека и звук | Library and playback | Медіатека і звук
+Лайки и плейлисты | Likes and playlists | Лайки й плейлисти
+Вход не нужен | No sign-in needed | Вхід не потрібен
+Подключаем… | Connecting… | Підключаємо…
+Готов | Ready | Готово
+Подключён | Connected | Підключено
+Подключить | Connect | Підключити
+Как тебя зовут? | What’s your name? | Як тебе звати?
+Имя нужно, остальное — как захочешь | A name is required, the rest is up to you | Ім’я потрібне, решта — як захочеш
+Твоё имя | Your name | Твоє ім’я
+свой эмодзи — вставь сюда | your own emoji: paste it here | свій емодзі — встав сюди
+Выбрать фото | Choose photo | Вибрати фото
+Без картинки | No picture | Без картинки
+Добро | Welcome | Ласкаво
+пожаловать | aboard | просимо
+Вся твоя музыка в одном месте | All your music in one place | Уся твоя музика в одному місці
+Всё готово, {} | All set, {} | Усе готово, {}
+НАЧАТЬ | START | ПОЧАТИ
+СЛУШАТЬ | LISTENING | СЛУХАТИ
+ТРЕК  ·  {} | TRACK  ·  {} | ТРЕК  ·  {}
+ДАТА ВЫХОДА | RELEASE DATE | ДАТА ВИХОДУ
+ЛЕЙБЛ | LABEL | ЛЕЙБЛ
+ОПИСАНИЕ | DESCRIPTION | ОПИС
+Сервис не сообщает о выходе | The service has no release details | Сервіс не повідомляє про вихід
+КРЕДИТЫ | CREDITS | КРЕДИТИ
+Кредиты не найдены | Credits not found | Кредити не знайдено
+Кредиты пока недоступны | Credits are not available yet | Кредити поки недоступні
+О ТРЕКЕ | ABOUT THE TRACK | ПРО ТРЕК
+ТЕГИ | TAGS | ТЕГИ
+ИНФОРМАЦИЯ | INFORMATION | ІНФОРМАЦІЯ
+Караоке | Karaoke | Караоке
+СЕЙЧАС ИГРАЕТ | NOW PLAYING | ЗАРАЗ ГРАЄ
+Ищем текст… | Looking for lyrics… | Шукаємо текст…
+Для этого трека нет синхронного текста | No synced lyrics for this track | Для цього треку немає синхронного тексту
+Редактор LRC | LRC editor | Редактор LRC
+Текст | Lyrics | Текст
+ЭКВАЛАЙЗЕР | EQUALIZER | ЕКВАЛАЙЗЕР
+Эквалайзер для Яндекс Музыки, SoundCloud и YouTube | Equalizer for Yandex Music, SoundCloud and YouTube | Еквалайзер для Яндекс Музики, SoundCloud і YouTube
+Аудиодвижок отключился | The audio engine disconnected | Аудіорушій відключився
+Аудиодвижок не принял трек | The audio engine did not accept the track | Аудіорушій не прийняв трек
+Поток слишком долго не запускается | The stream is taking too long to start | Потік надто довго не запускається
+войдите в аккаунт в настройках | sign in to your account in settings | увійдіть в акаунт у налаштуваннях
+войдите в веб-плеер через настройки | sign in to the web player in settings | увійдіть у вебплеєр через налаштування
+Веб-плеер Spotify не готов. Проверьте вход в настройках | The Spotify web player is not ready. Check your sign-in in settings | Вебплеєр Spotify не готовий. Перевірте вхід у налаштуваннях
+Соединение прервалось | The connection was interrupted | З’єднання перервалося
+Не удалось восстановить соединение | Could not restore the connection | Не вдалося відновити з’єднання
+mpv не отвечает: {} | mpv is not responding: {} | mpv не відповідає: {}
+Аудиодвижок не смог открыть поток | The audio engine could not open the stream | Аудіорушій не зміг відкрити потік
+Формат потока не удалось открыть | Could not open the stream format | Формат потоку не вдалося відкрити
+Аудиопоток оборвался | The audio stream broke off | Аудіопотік обірвався
+Не удалось открыть аудиопоток | Could not open the audio stream | Не вдалося відкрити аудіопотік
+Войдите в Spotify | Sign in to Spotify | Увійдіть у Spotify
+Войдите в SoundCloud | Sign in to SoundCloud | Увійдіть у SoundCloud
+Войдите в Яндекс Музыку | Sign in to Yandex Music | Увійдіть у Яндекс Музику
+Фото профиля | Profile photo | Фото профілю
+Не удалось открыть картинку (нужен PNG или JPEG) | Could not open the picture (PNG or JPEG needed) | Не вдалося відкрити картинку (потрібен PNG або JPEG)
+Настройки | Settings | Налаштування
+Первоначальная настройка | Run setup again | Початкове налаштування
+Библиотеки и подключения | Libraries and connections | Бібліотеки й підключення
+Плейлисты, лайки и поиск · полные треки с Плюсом | Playlists, likes and search · full tracks with Plus | Плейлисти, лайки й пошук · повні треки з Плюсом
+Медиатека и воспроизведение Spotify | Spotify library and playback | Медіатека й відтворення Spotify
+Плейлисты, лайки и поиск SoundCloud | SoundCloud playlists, likes and search | Плейлисти, лайки й пошук SoundCloud
+Поиск и миксы · аккаунт не требуется | Search and mixes · no account needed | Пошук і мікси · акаунт не потрібен
+Аккаунт подключён | Account connected | Акаунт підключено
+Аккаунт не подключён | Account not connected | Акаунт не підключено
+Ждём вход… | Waiting for sign-in… | Чекаємо на вхід…
+Выйти | Sign out | Вийти
+Войти | Sign in | Увійти
+СМЕНИТЬ | CHANGE | ЗМІНИТИ
+Ваше имя | Your name | Ваше ім’я
+Убрать | Remove | Прибрати
+Хранится только на этом компьютере. Картинку можно просто перетащить в окно. | Stored only on this computer. You can also drop a picture onto the window. | Зберігається лише на цьому комп’ютері. Картинку можна просто перетягнути у вікно.
+Внешний вид | Appearance | Зовнішній вигляд
+Тёмная | Dark | Темна
+Чёрная | Black | Чорна
+Белая | White | Біла
+Кофе | Coffee | Кава
+Своя тема | Custom theme | Власна тема
+Фон | Background | Тло
+Панели | Panels | Панелі
+Текст и акцент | Text and accent | Текст і акцент
+Масштаб интерфейса | Interface scale | Масштаб інтерфейсу
+⌘ +  и  ⌘ −  работают везде, ⌘ 0 возвращает 100% | ⌘ +  and  ⌘ −  work everywhere, ⌘ 0 returns to 100% | ⌘ +  і  ⌘ −  працюють усюди, ⌘ 0 повертає 100%
+Компактная боковая панель | Compact sidebar | Компактна бічна панель
+Только значки. Быстро переключается ⌘ B | Icons only. Toggle quickly with ⌘ B | Лише значки. Швидко перемикається ⌘ B
+UNTITLED (по умолчанию) | UNTITLED (default) | UNTITLED (типовий)
+Шрифт интерфейса | Interface font | Шрифт інтерфейсу
+Найти шрифт | Find a font | Знайти шрифт
+Загрузить OTF / TTF | Load OTF / TTF | Завантажити OTF / TTF
+Выберите шрифт | Choose a font | Виберіть шрифт
+Не удалось прочитать шрифт | Could not read the font | Не вдалося прочитати шрифт
+Движок Spotify | Spotify engine | Рушій Spotify
+Рекомендовано | Recommended | Рекомендовано
+Нужен Premium | Premium required | Потрібен Premium
+Выбран | Selected | Вибрано
+Основной движок Spotify | The main Spotify engine | Основний рушій Spotify
+Скрытый браузер | Hidden browser | Прихований браузер
+Spotify Free и Premium · официальный веб-плеер | Spotify Free and Premium · official web player | Spotify Free і Premium · офіційний вебплеєр
+Вход в Spotify общий для обоих движков. В веб-плеере действуют ограничения вашего тарифа. | Both engines share one Spotify sign-in. The web player follows the limits of your plan. | Вхід у Spotify спільний для обох рушіїв. У вебплеєрі діють обмеження вашого тарифу.
+Подключить Spotify | Connect Spotify | Підключити Spotify
+Установить Google Chrome | Install Google Chrome | Встановити Google Chrome
+Воспроизведение | Playback | Відтворення
+Автовоспроизведение | Autoplay | Автовідтворення
+Следующий трек включается сам | The next track starts by itself | Наступний трек вмикається сам
+Показывать трек в Discord | Show the track in Discord | Показувати трек у Discord
+Клавиши | Keys | Клавіші
+Пауза | Pause | Пауза
+Пробел | Space | Пробіл
+Перемотка | Seek | Перемотування
+Соседние треки | Previous / next track | Сусідні треки
+Поиск | Search | Пошук
+Боковая панель | Sidebar | Бічна панель
+Масштаб | Scale | Масштаб
+Выйти из полного экрана | Leave full screen | Вийти з повного екрана
+версия {} | version {} | версія {}
+Язык | Language | Мова
+Язык интерфейса | Interface language | Мова інтерфейсу
+Меняется сразу, без перезапуска | Changes at once, no restart needed | Змінюється одразу, без перезапуску
+История прослушиваний | Listening history | Історія прослуховувань
+Показать файл | Show file | Показати файл
+Ссылка, число прослушиваний и время по каждому треку. Файл хранится только на этом компьютере. | Link, play count and time for every track. The file stays on this computer. | Посилання, кількість прослуховувань і час для кожного треку. Файл зберігається лише на цьому комп’ютері.
+Не удалось записать историю прослушиваний: {} | Could not write the listening history: {} | Не вдалося записати історію прослуховувань: {}
+не удалось получить ключ веб-клиента | could not get the web client key | не вдалося отримати ключ вебклієнта
+доступен только отрывок | only a preview is available | доступний лише уривок
+нет открытого потока | no open stream | немає відкритого потоку
+неизвестный идентификатор трека | unknown track identifier | невідомий ідентифікатор треку
+нет полного потока для аккаунта | no full stream for this account | немає повного потоку для акаунта
+Мне нравится | Liked | Мені подобається
+неизвестный плейлист | unknown playlist | невідомий плейлист
+нет ключей приложения (файл soundcloud_app.json) | app keys are missing (soundcloud_app.json) | немає ключів застосунку (файл soundcloud_app.json)
+вход не удался | sign-in failed | вхід не вдався
+сессия истекла, войдите в аккаунт заново | the session has expired, sign in again | сесія завершилася, увійдіть в акаунт знову
+порт занят ({}: {}) | the port is busy ({}: {}) | порт зайнятий ({}: {})
+время на вход вышло | sign-in timed out | час на вхід вийшов
+Готово. Вернитесь в {}. | Done. Return to {}. | Готово. Поверніться до {}.
+Вход не выполнен. | Sign-in was not completed. | Вхід не виконано.
+Лайки YouTube доступны в Untitled | YouTube likes are kept in Untitled | Лайки YouTube доступні в Untitled
+совпадающая запись не найдена. Найди нужную версию на площадке и поставь лайк из её строки. | no matching recording found. Find the right version on the service and like it from its row. | відповідний запис не знайдено. Знайди потрібну версію на сервісі й постав лайк із її рядка.
+найдено несколько загрузок. Выбери нужную версию в поиске и поставь лайк из её строки. | several uploads found. Pick the right version in search and like it from its row. | знайдено кілька завантажень. Вибери потрібну версію в пошуку й постав лайк із її рядка.
+у записи нет подходящего идентификатора | the recording has no suitable identifier | у запису немає відповідного ідентифікатора
+yt-dlp завершился с ошибкой | yt-dlp failed | yt-dlp завершився з помилкою
+для подключения медиатеки нужен аккаунт Premium | a Premium account is needed to connect the library | для підключення медіатеки потрібен акаунт Premium
+не удалось подключиться ({}) | could not connect ({}) | не вдалося підключитися ({})
+эти данные недоступны через текущее подключение | this data is not available over the current connection | ці дані недоступні через поточне підключення
+Spotify временно ограничил запросы, попробуйте через минуту | Spotify is limiting requests, try again in a minute | Spotify тимчасово обмежив запити, спробуйте за хвилину
+Spotify временно ограничил запросы, лайки догрузятся в следующий раз | Spotify is limiting requests, the remaining likes will load next time | Spotify тимчасово обмежив запити, лайки довантажаться наступного разу
+Любимые треки | Liked songs | Улюблені треки
+Треков: {} | Tracks: {} | Треків: {}
+не удалось прочитать плейлисты | could not read the playlists | не вдалося прочитати плейлисти
+некорректная ссылка на плейлист | invalid playlist link | некоректне посилання на плейлист
+не удалось прочитать треки плейлиста | could not read the playlist tracks | не вдалося прочитати треки плейлиста
+не удалось прочитать список лайков | could not read the likes | не вдалося прочитати список лайків
+ожидался трек | a track was expected | очікувався трек
+установите Google Chrome | install Google Chrome | встановіть Google Chrome
+браузер закрылся. Закройте окно предыдущего входа и повторите | the browser closed. Close the previous sign-in window and try again | браузер закрився. Закрийте вікно попереднього входу й повторіть
+Chrome не открыл веб-плеер | Chrome did not open the web player | Chrome не відкрив вебплеєр
+браузер отключён | the browser is disconnected | браузер відключено
+команда браузера отклонена | the browser command was rejected | команду браузера відхилено
+веб-плеер не ответил на команду | the web player did not respond to the command | вебплеєр не відповів на команду
+вход уже выполняется | sign-in is already in progress | вхід уже виконується
+сессия веб-плеера не восстановилась | the web player session was not restored | сесія вебплеєра не відновилася
+Веб-плеер закрыт | The web player is closed | Вебплеєр закрито
+Дождитесь окончания рекламы Spotify | Wait for the Spotify ad to finish | Дочекайтеся закінчення реклами Spotify
+восстановите вход в веб-плеер через настройки | sign in to the web player again in settings | відновіть вхід у вебплеєр через налаштування
+Spotify не начал воспроизведение. Попробуйте ещё раз или выберите другой трек | Spotify did not start playback. Try again or choose another track | Spotify не почав відтворення. Спробуйте ще раз або виберіть інший трек
+WebKit не отвечает | WebKit is not responding | WebKit не відповідає
+Spotify не восстановил подключение | Spotify did not restore the connection | Spotify не відновив підключення
+не удалось запустить плеер ({}) | could not start the player ({}) | не вдалося запустити плеєр ({})
+WebKit остановился | WebKit stopped | WebKit зупинився
+Плеер заменён | The player was replaced | Плеєр замінено
+Встроенный плеер отключился | The built-in player disconnected | Вбудований плеєр відключився
+встроенный плеер закрылся | the built-in player closed | вбудований плеєр закрився
+встроенный плеер временно недоступен. Переподключаем… | the built-in player is temporarily unavailable. Reconnecting… | вбудований плеєр тимчасово недоступний. Перепідключаємо…
+Soloist не установлен | Soloist is not installed | Soloist не встановлено
+Не удалось передать ключ | Could not pass the key | Не вдалося передати ключ
+Soloist не сохранил ключ | Soloist did not save the key | Soloist не зберіг ключ
+установите Soloist в настройках | install Soloist in settings | встановіть Soloist у налаштуваннях
+Soloist завершился ({}). Проверьте ключ и версию в настройках | Soloist exited ({}). Check the key and version in settings | Soloist завершився ({}). Перевірте ключ і версію в налаштуваннях
+Soloist не открыл соединение | Soloist did not open a connection | Soloist не відкрив з’єднання
+Soloist остановлен | Soloist stopped | Soloist зупинено
+Soloist отключился | Soloist disconnected | Soloist відключився
+ошибка воспроизведения | playback error | помилка відтворення
+профиль не содержит идентификатор аккаунта | the profile has no account identifier | профіль не містить ідентифікатора акаунта
+не удалось открыть порт входа ({}) | could not open the sign-in port ({}) | не вдалося відкрити порт входу ({})
+не вернул токен для повторного входа | did not return a token for signing in again | не повернув токен для повторного входу
+Вернитесь в {}. | Return to {}. | Поверніться до {}.
+Авторизация Spotify отменена. | Spotify authorization was cancelled. | Авторизацію Spotify скасовано.
+Страница не найдена. | Page not found. | Сторінку не знайдено.
+вход отменён | sign-in cancelled | вхід скасовано
+Вход в Spotify | Sign in to Spotify | Вхід у Spotify
+неверный ответ при входе | invalid response while signing in | неправильна відповідь під час входу
+не удалось сохранить вход ({}) | could not save the sign-in ({}) | не вдалося зберегти вхід ({})
+Вайб без названия | Untitled Vibe | Вайб без назви
+Поиск треков и артистов… | Search tracks and artists… | Пошук треків і артистів…
+Моя медиатека | My library | Моя медіатека
+Все | All | Усі
+История | History | Історія
+Очередь · Spotify | Queue · Spotify | Черга · Spotify
+Очередь · Моя волна | Queue · My Wave | Черга · Моя хвиля
+Подбираем музыку | Picking music | Добираємо музику
+Начните слушать музыку | Start listening to music | Почніть слухати музику
+Пока нет новых рекомендаций | No new recommendations yet | Поки немає нових рекомендацій
+Обновить | Refresh | Оновити
+трек | track | трек
+трека | tracks | треки
+треков | tracks | треків
+подборка | selection | добірка
+подборки | selections | добірки
+подборок | selections | добірок
+Моя волна | My Wave | Моя хвиля
+войдите в Яндекс, чтобы включить | sign in to Yandex to turn it on | увійдіть у Яндекс, щоб увімкнути
+войдите в Spotify, чтобы включить | sign in to Spotify to turn it on | увійдіть у Spotify, щоб увімкнути
+секунду… | one moment… | секунду…
+треки Spotify, без голоса ведущего | Spotify tracks, without the host’s voice | треки Spotify, без голосу ведучого
+обновляется каждый раз | new every time | оновлюється щоразу
+Введите запрос и нажмите Enter | Type a search and press Enter | Введіть запит і натисніть Enter
+Треки не найдены | No tracks found | Треки не знайдено
+Здесь пусто | Nothing here | Тут порожньо
+Вы ещё ничего не слушали | You haven’t listened to anything yet | Ви ще нічого не слухали
+Понравившиеся треки | Liked tracks | Вподобані треки
+Все сервисы | All services | Усі сервіси
+Загружаем лайки… | Loading likes… | Завантажуємо лайки…
+Пока пусто | Nothing yet | Поки порожньо
+Лайк в {} · включить эту версию | Liked in {} · play this version | Лайк у {} · увімкнути цю версію
+вход устарел, войдите заново | the sign-in has expired, sign in again | вхід застарів, увійдіть знову
+сервис не подтвердил изменение лайка | the service did not confirm the like | сервіс не підтвердив зміну лайка
+полный трек недоступен (нужна подписка Плюс) | the full track is not available (Plus subscription needed) | повний трек недоступний (потрібна підписка Плюс)
+неожиданный ответ сервера | unexpected server response | неочікувана відповідь сервера
+истекло время получения потока | timed out getting the stream | вийшов час отримання потоку
+видео защищено DRM | the video is DRM-protected | відео захищене DRM
+YouTube требует вход или подтверждение доступа к видео | YouTube requires sign-in or confirmation to access the video | YouTube вимагає входу або підтвердження доступу до відео
+yt-dlp не получил доступный формат после проверки YouTube | yt-dlp got no available format after the YouTube check | yt-dlp не отримав доступного формату після перевірки YouTube
+не удалось получить доступный аудиопоток | could not get an available audio stream | не вдалося отримати доступний аудіопотік
+не удалось прочитать адрес аудио | could not read the audio address | не вдалося прочитати адресу аудіо
+SDK не загрузился | The SDK did not load | SDK не завантажився
+SDK не подключился | The SDK did not connect | SDK не підключився
+Spotify не ответил | Spotify did not respond | Spotify не відповів
+Spotify не отвечает | Spotify is not responding | Spotify не відповідає
+Spotify не обновил токен вовремя | Spotify did not refresh the token in time | Spotify не оновив токен вчасно
+Spotify не подключился | Spotify did not connect | Spotify не підключився
+Spotify не подтвердил подключение | Spotify did not confirm the connection | Spotify не підтвердив підключення
+Spotify не вернул устройство | Spotify did not return a device | Spotify не повернув пристрій
+Spotify отклонил подключение | Spotify rejected the connection | Spotify відхилив підключення
+Spotify не подтвердил паузу | Spotify did not confirm the pause | Spotify не підтвердив паузу
+Встроенный плеер Spotify не подключён | The built-in Spotify player is not connected | Вбудований плеєр Spotify не підключено
+Устройство встроенного плеера Spotify сменилось | The built-in Spotify player device changed | Пристрій вбудованого плеєра Spotify змінився
+Spotify отклонил запуск. Проверь Premium, доступ аккаунта и права приложения | Spotify refused to start. Check Premium, account access and app permissions | Spotify відхилив запуск. Перевір Premium, доступ акаунта й права застосунку
+Spotify Web API вернул HTTP {} | Spotify Web API returned HTTP {} | Spotify Web API повернув HTTP {}
+Встроенный плеер не ответил | The built-in player did not respond | Вбудований плеєр не відповів
+Восстанавливаем подключение | Restoring the connection | Відновлюємо підключення
+Nothing playing | Nothing playing | Нічого не грає
+PLAY | PLAY | ГРАТИ
+SHUFFLE | SHUFFLE | УПЕРЕМІШ
+Liked | Liked | Уподобане
+Bypass | Bypass | Обхід
+Preamp | Preamp | Підсилення
+plays | plays | прослуховування
+likes | likes | лайки
+reposts | reposts | репости
+Flat | Flat | Рівно
+Bass+ | Bass+ | Баси+
+Treble+ | Treble+ | Верхи+
+Vocal | Vocal | Голос
+Loudness | Loudness | Гучність
+Acoustic | Acoustic | Акустика
+Не найден {}. Установите: brew install {} | {} not found. Install it: brew install {} | Не знайдено {}. Встановіть: brew install {}
+Не найден {}. Положите {}.exe в папку tools рядом с плеером | {} not found. Put {}.exe into the tools folder next to the player | Не знайдено {}. Покладіть {}.exe до папки tools поруч із плеєром
+В этой сборке нет ключа сервиса (файл keys.env) | This build has no key for the service (keys.env file) | У цій збірці немає ключа сервісу (файл keys.env)
+Сеть | Network | Мережа
+Zapret внутри плеера | Zapret inside the player | Zapret у плеєрі
+Spotify, SoundCloud и YouTube · только для этого приложения | Spotify, SoundCloud and YouTube · this app only | Spotify, SoundCloud і YouTube · лише для цього застосунку
+При смене режима воспроизведение приостановится. Вход откроется в окне плеера. | Switching modes pauses playback. Sign in through the player window. | Під час зміни режиму відтворення призупиниться. Вхід відкриється у вікні плеєра.
+Войдите в Spotify в окне браузера. Медиатека загружается из веб-плеера. Для WebKit нужен Premium. | Sign into Spotify in the browser window. The web player loads your library. WebKit requires Premium. | Увійдіть у Spotify у вікні браузера. Медіатека завантажується з вебплеєра. Для WebKit потрібен Premium.
+Установить Firefox | Install Firefox | Встановити Firefox
+Spotify Free и Premium · Firefox | Spotify Free and Premium · Firefox | Spotify Free і Premium · Firefox
+Войдите в Spotify в отдельном профиле Firefox. Для WebKit нужен Premium. | Sign in to Spotify in a separate Firefox profile. WebKit requires Premium. | Увійдіть у Spotify в окремому профілі Firefox. Для WebKit потрібен Premium.
+Проверить подключение | Check connection | Перевірити підключення
+Проверяем… | Checking… | Перевіряємо…
+Нет связи | Offline | Немає зв’язку
+Перезагрузить плеер | Restart player | Перезапустити плеєр
+Обновляем медиатеку | Updating library | Оновлюємо медіатеку
+треков сохранено | tracks saved | треків збережено
+Spotify перезапустится с сохранённым входом. Лайки и плейлисты обновятся в фоне. | Spotify will restart using your saved session. Likes and playlists will refresh in the background. | Spotify перезапуститься зі збереженим входом. Вподобання й плейлисти оновляться у фоні.
+Пропускаем рекламу Spotify | Skipping a Spotify ad | Пропускаємо рекламу Spotify
+Spotify: поток остановился | Spotify: the stream has stopped | Spotify: потік зупинився
+установите Firefox | install Firefox | встановіть Firefox
+Firefox закрылся. Повторите подключение | Firefox has closed. Connect again | Firefox закрився. Підключіться ще раз
+Firefox не запустился | Firefox did not start | Firefox не запустився
+нет вкладки Firefox | no Firefox tab | немає вкладки Firefox
+нет вкладки медиатеки | no library tab | немає вкладки медіатеки
+страница обновляется | the page is refreshing | сторінка оновлюється
+веб-плеер недоступен | the web player is unavailable | вебплеєр недоступний
+веб-плеер отключён | the web player is disconnected | вебплеєр від’єднано
+веб-плеер не ответил | the web player did not answer | вебплеєр не відповів
+веб-плеер не загрузился | the web player did not load | вебплеєр не завантажився
+медиатека не загрузилась | the library did not load | медіатека не завантажилася
+вкладка лайков недоступна | the likes tab is unavailable | вкладка вподобань недоступна
+страница не загрузилась полностью | the page did not load completely | сторінка не завантажилася повністю
+артист не найден | artist not found | артиста не знайдено
+неверная ссылка | wrong link | хибне посилання
+не удалось подтвердить остановку воспроизведения | could not confirm that playback stopped | не вдалося підтвердити зупинку відтворення
+Zapret доступен в версии для macOS | Zapret is available in the macOS version | Zapret доступний у версії для macOS
+Zapret не запустился | Zapret did not start | Zapret не запустився
+Zapret не открыл локальный порт | Zapret did not open its local port | Zapret не відкрив локальний порт

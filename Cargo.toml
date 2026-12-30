@@ -1,0 +1,55 @@
+[package]
+name = "mono"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+base64 = "0.22"
+eframe = "0.38"
+fontdb = "0.24"
+getrandom = "0.4"
+image = "0.25.10"
+librespot-core = "0.8.0"
+librespot-metadata = "0.8.0"
+librespot-oauth = "0.8.0"
+librespot-protocol = "0.8"
+md5 = "0.8.1"
+protobuf = "3"
+resvg = "0.51.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.10"
+tao = "0.38.0"
+time = { version = "0.3", features = ["formatting"] }
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "sync", "time", "net", "io-util"] }
+ureq = { version = "3", features = ["json"] }
+tungstenite = "0.28"
+url = "2"
+wry = { version = "0.58.2", features = ["mac-proxy"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "0.38", features = ["glow"] }
+raw-window-handle = "0.6"
+rfd = "0.18"
+windows = { version = "0.62", features = [
+    "Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Direct2D", "Win32_Graphics_Direct2D_Common",
+    "Win32_Graphics_DirectWrite", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Imaging",
+    "Win32_Graphics_Imaging_D2D", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Com",
+    "Win32_System_IO", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_System_Registry",
+    "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging",
+] }
+
+[patch.crates-io]
+# Keep an unsupported Spotify account from terminating the desktop app.
+librespot-core = { path = "vendor/librespot-core" }
+
+[profile.release]
+strip = true
+lto = "thin"
+
+[build-dependencies]
+cc = "1"
+winresource = "0.1"

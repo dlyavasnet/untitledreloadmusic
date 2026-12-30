@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key><array><string>en</string><string>uk</string><string>ru</string></array>
+  <key>CFBundleName</key><string>Spotify Playback</string>
+  <key>CFBundleIdentifier</key><string>local.mono.player.spotify-playback</string>
+  <key>CFBundleExecutable</key><string>spotify-playback</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>LSBackgroundOnly</key><true/>
+  <key>NSAudioCaptureUsageDescription</key><string>Untitled Reload измеряет громкость встроенного Spotify, чтобы выравнивать её между треками.</string>
+</dict></plist>

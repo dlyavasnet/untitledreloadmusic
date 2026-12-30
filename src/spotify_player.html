@@ -1,0 +1,604 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>__APP_NAME__</title>
+<script>
+"use strict";
+
+const emit = (type, fields = {}) => window.ipc.postMessage(JSON.stringify({ type, ...fields }));
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+const IDLE_SAMPLE_MS = 8000;
+let sdk;
+function loadSdk() {
+    if (window.Spotify?.Player) return Promise.resolve();
+    if (!sdk) {
+        const script = document.createElement("script");
+        sdk = deadline(new Promise((resolve, reject) => {
+            window.onSpotifyWebPlaybackSDKReady = resolve;
+            script.src = "https://sdk.scdn.co/spotify-player.js";
+            script.onerror = () => reject(transportError("SDK не загрузился"));
+            document.head.appendChild(script);
+        }), 12000, "SDK не загрузился").catch(error => {
+            script.remove();
+            sdk = null;
+            throw error;
+        });
+    }
+    return sdk;
+}
+
+let tokenWaiter;
+let tokenRequestId = 0;
+let player;
+let device;
+let target;
+let generation = 0;
+let stopping = false;
+let queue = Promise.resolve();
+let polling = false;
+let connection;
+let retryTimer;
+let retryDelay = 1000;
+let keepConnected = false;
+let volume = 0;
+let refreshOnConnect = false;
+let initializationFailures = 0;
+let normalization;
+let meterRevision = 0;
+let meterAfter = 0;
+let appliedVolume = 0;
+let audioPlaying = false;
+let lastSampleAt = 0;
+let failedSamples = 0;
+let missingStateSince = 0;
+const trackGains = new Map();
+
+function playbackVolume() {
+    // mpv's volume slider uses cubic amplitude. Keep the same curve here.
+    return Math.min(1, volume ** 3 * 10 ** ((normalization?.gain ?? 0) / 20));
+}
+
+function resetMeter() {
+    meterRevision++;
+    // Discard any half-second window spanning a track or gain change.
+    meterAfter = Date.now() + 750;
+}
+
+function measureTrack(uri) {
+    normalization = { uri, gain: trackGains.get(uri) ?? 0, energy: 0, blocks: 0, peak: 0, playing: false };
+    resetMeter();
+}
+
+function meterPlaying(playing) {
+    if (normalization && normalization.playing !== playing) {
+        normalization.playing = playing;
+        resetMeter();
+    }
+}
+
+function rememberTrackGain(current) {
+    if (current.blocks < 8) return;
+    trackGains.delete(current.uri);
+    trackGains.set(current.uri, current.gain);
+    if (trackGains.size > 256) trackGains.delete(trackGains.keys().next().value);
+}
+
+async function setPlaybackVolume(client, level = playbackVolume()) {
+    if (level === appliedVolume) return;
+    resetMeter();
+    try {
+        await deadline(client.setVolume(level), 3000, "Spotify не ответил");
+        if (client === player) appliedVolume = level;
+    } finally {
+        resetMeter();
+    }
+}
+
+function adjustTrack(current, gain) {
+    if (current.adjusting) return;
+    current.adjusting = true;
+    queue = queue.then(async () => {
+        if (normalization !== current || !device) return;
+        const previous = current.gain;
+        current.gain = gain;
+        try {
+            await setPlaybackVolume(player);
+            rememberTrackGain(current);
+        } catch (_) {
+            current.gain = previous;
+        }
+    }).finally(() => { current.adjusting = false; });
+}
+
+window.measureSpotify = (revision, energy, peak) => {
+    const current = normalization;
+    if (revision !== meterRevision || !current?.playing || appliedVolume < 0.0001 ||
+        current.adjusting || Date.now() < meterAfter) return;
+
+    // The tap sees audio after Spotify applies volume. Recover source levels
+    // and gate quiet passages so the gain does not chase pauses or fades.
+    const sourceEnergy = energy / appliedVolume ** 2;
+    if (sourceEnergy < Math.max(10 ** (-50 / 10), current.energy / 10)) return;
+    current.blocks++;
+    const weight = 1 / Math.min(current.blocks, 60);
+    current.energy += (sourceEnergy - current.energy) * weight;
+    current.peak = Math.max(current.peak, peak / appliedVolume);
+    if (current.blocks < 4) return;
+
+    const loudness = -0.691 + 10 * Math.log10(current.energy);
+    const peakHeadroom = -2 - 20 * Math.log10(current.peak);
+    const gain = Math.max(-18, Math.min(8, peakHeadroom, -16 - loudness));
+    const delta = gain - current.gain;
+    if (Math.abs(delta) >= 0.75) {
+        adjustTrack(current, current.gain + Math.max(-4, Math.min(2, delta)));
+    } else {
+        rememberTrackGain(current);
+    }
+};
+
+function token(refresh = false) {
+    if (!tokenWaiter) {
+        const request_id = ++tokenRequestId;
+        let resolve;
+        let reject;
+        const result = new Promise((ok, fail) => { resolve = ok; reject = fail; });
+        const timer = setTimeout(() => {
+            if (tokenWaiter?.request_id !== request_id) return;
+            tokenWaiter = null;
+            reject(transportError("Spotify не обновил токен вовремя"));
+        }, 24000);
+        tokenWaiter = { request_id, result, resolve, reject, timer };
+        emit("token_needed", { request_id, refresh });
+    }
+    return tokenWaiter.result;
+}
+
+function deadline(promise, ms, message) {
+    let timer;
+    return Promise.race([
+        promise,
+        new Promise((_, reject) => { timer = setTimeout(() => reject(transportError(message)), ms); })
+    ]).finally(() => clearTimeout(timer));
+}
+
+function transportError(message) {
+    const error = new Error(message);
+    error.name = "SpotifyConnectionError";
+    return error;
+}
+
+function untilCancelled(promise, signal) {
+    if (signal.aborted) return Promise.reject(signal.reason);
+    let cancel;
+    const aborted = new Promise((_, reject) => {
+        cancel = () => reject(signal.reason);
+        signal.addEventListener("abort", cancel, { once: true });
+    });
+    return Promise.race([promise, aborted]).finally(() => signal.removeEventListener("abort", cancel));
+}
+
+function scheduleReconnect() {
+    if (!keepConnected || device || retryTimer) return;
+    retryTimer = setTimeout(() => {
+        retryTimer = null;
+        void connect().catch(() => scheduleReconnect());
+    }, retryDelay);
+    retryDelay = Math.min(retryDelay * 2, 30000);
+}
+
+function disconnectClient() {
+    const retired = player;
+    if (device) emit("device_lost");
+    player = null;
+    device = null;
+    appliedVolume = 0;
+    audioPlaying = false;
+    missingStateSince = 0;
+    meterPlaying(false);
+    try { retired?.disconnect(); } catch (_) {
+        // A broken SDK instance must not prevent the next connection.
+    }
+}
+
+function reportDetached() {
+    audioPlaying = false;
+    meterPlaying(false);
+    if (target?.started && !target.detached) {
+        target.detached = true;
+        emit("detached", { generation });
+    }
+}
+
+function connectionLost(refresh = false) {
+    refreshOnConnect ||= refresh;
+    if (target) {
+        const request = target;
+        target = null;
+        request.controller?.abort();
+        emit("disconnected", { generation, refresh });
+    }
+    disconnectClient();
+    scheduleReconnect();
+}
+
+function webKitError(error) {
+    return /webkit|web ?view|web content process|media engine/i.test(error?.message ?? "");
+}
+
+function connect() {
+    if (device) return Promise.resolve();
+    if (connection) return connection;
+    connection = openConnection().catch(error => {
+        if (webKitError(error)) throw error;
+        throw transportError(error?.message || "Spotify не подключился");
+    }).finally(() => {
+        connection = null;
+        scheduleReconnect();
+    });
+    return connection;
+}
+
+async function openConnection() {
+    await loadSdk();
+    disconnectClient();
+    const initialVolume = playbackVolume();
+    const client = new Spotify.Player({
+        name: document.title,
+        volume: initialVolume,
+        getOAuthToken: callback => {
+            const refresh = refreshOnConnect;
+            refreshOnConnect = false;
+            token(refresh).then(value => {
+                if (client === player) callback(value);
+            }).catch(error => {
+                if (client === player) tokenFailed(error);
+            });
+        }
+    });
+    appliedVolume = initialVolume;
+    player = client;
+    let tokenFailed;
+    const connecting = new Promise((resolve, reject) => {
+        tokenFailed = error => {
+            const refresh = error.name !== "SpotifyConnectionError";
+            refreshOnConnect ||= refresh;
+            if (!device) reject(error);
+            else lostConnection(refresh);
+        };
+        function lostConnection(refresh = false) {
+            if (client !== player) return;
+            if (!device) {
+                reject(transportError("Spotify не подтвердил подключение"));
+                return;
+            }
+            connectionLost(refresh);
+        }
+        client.addListener("ready", ({ device_id }) => {
+            if (client !== player) return;
+            if (typeof device_id !== "string" || !device_id) {
+                reject(transportError("Spotify не вернул устройство"));
+                return;
+            }
+            device = device_id;
+            clearTimeout(retryTimer);
+            retryTimer = null;
+            retryDelay = 1000;
+            initializationFailures = 0;
+            failedSamples = 0;
+            lastSampleAt = 0;
+            emit("ready", { device_id });
+            resolve();
+        });
+        client.addListener("not_ready", () => lostConnection());
+        client.addListener("player_state_changed", () => {
+            if (client === player) void sample(true);
+        });
+        for (const type of ["initialization_error", "authentication_error", "account_error", "playback_error"]) {
+            client.addListener(type, ({ message }) => {
+                if (client !== player) return;
+                const error = new Error(message || type);
+                if (webKitError(error) ||
+                    (type === "initialization_error" && ++initializationFailures >= 2)) {
+                    emit("web_view_stopped");
+                    return;
+                }
+                if (type === "authentication_error") refreshOnConnect = true;
+                if (!device) reject(error);
+                else if (type !== "playback_error") lostConnection(type === "authentication_error");
+                else if (target && /not ready|disconnect|offline|device.*(?:unavailable|not found)|connection/i.test(error.message)) {
+                    connectionLost();
+                } else if (target) failRequest(target, error);
+            });
+        }
+        client.connect().then(accepted => {
+            if (accepted === false) reject(new Error("Spotify отклонил подключение"));
+        }, reject);
+    });
+    try {
+        await deadline(connecting, 30000, "SDK не подключился");
+    } catch (error) {
+        if (client === player) disconnectClient();
+        throw error;
+    }
+}
+
+function retirePendingRequest() {
+    const request = target;
+    target = null;
+    if (!request?.controller) return;
+    request.controller.abort();
+    if (request.sent && !request.started) {
+        // An HTTP abort cannot undo a play command Spotify already received.
+        // Retire that SDK instance so the late command targets its old output.
+        disconnectClient();
+        scheduleReconnect();
+    }
+}
+
+function failRequest(request, error) {
+    if (target !== request) return;
+    retirePendingRequest();
+    emit("failed", { generation, message: error.message });
+}
+
+function matchesTrack(state, uri) {
+    const track = state?.track_window?.current_track;
+    return track?.uri === uri || track?.linked_from?.uri === uri;
+}
+
+function externalTrack(track, duration) {
+    return {
+        source: "Spotify", id: track.uri.split(":").at(-1), url: track.uri,
+        title: track.name, artist: track.artists.map(artist => artist.name).join(", "),
+        art: track.album?.images?.[0]?.url ?? null, duration: duration / 1000
+    };
+}
+
+async function sample(event = false) {
+    if (!device || polling || target?.accepted === false) return;
+    const now = Date.now();
+    const waitingForPlayback = target?.accepted && !target.started;
+    if (!event && !audioPlaying && !waitingForPlayback && !stopping && now - lastSampleAt < IDLE_SAMPLE_MS) return;
+    lastSampleAt = now;
+    const sampledGeneration = generation;
+    const previous = target;
+    const client = player;
+    polling = true;
+    try {
+        const state = await deadline(client.getCurrentState(), 5000, "Spotify не отвечает");
+        if (client !== player || sampledGeneration !== generation || previous !== target) return;
+        failedSamples = 0;
+        if (state) missingStateSince = 0;
+        if (stopping) {
+            if (!state || state.paused) {
+                stopping = false;
+                audioPlaying = false;
+            }
+            return;
+        }
+        const track = state?.track_window?.current_track;
+        const waiting = previous?.accepted && !previous.started;
+        if (!track?.uri?.startsWith("spotify:track:") || state.loading) {
+            meterPlaying(false);
+            if (waiting && Date.now() >= previous.confirmBy) connectionLost();
+            else if (!state && previous?.started) {
+                missingStateSince ||= now;
+                if (now - missingStateSince >= 1500) reportDetached();
+            }
+            return;
+        }
+        const position = state.position;
+        const matches = previous && matchesTrack(state, previous.uri);
+        if (waiting && (!matches || state.paused || Math.abs(position - previous.position_ms) > 4000)) {
+            if (Date.now() >= previous.confirmBy) connectionLost();
+            return;
+        }
+        if (!previous && state.paused) return;
+
+        // A new URI belongs to Spotify Connect. Only a rewind of the same
+        // locally queued track signals our own end-of-track handling.
+        const nearEnd = previous?.managed && previous.duration > 0 && previous.last >= previous.duration - 2300;
+        if (matches && nearEnd && !previous.detached && state.paused && position < 900 && position + 1500 < previous.last) {
+            target = null;
+            audioPlaying = false;
+            meterPlaying(false);
+            emit("ended", { generation });
+            return;
+        }
+
+        const changed = !matches;
+        if (changed) {
+            target = { uri: track.uri, accepted: true, started: true, managed: false };
+            measureTrack(track.uri);
+            adjustTrack(normalization, normalization.gain);
+        }
+        let paused = state.paused;
+        if (!target.started) {
+            target.started = true;
+            adjustTrack(normalization, normalization.gain);
+            if (target.paused) {
+                await deadline(client.pause(), 3000, "Spotify не подтвердил паузу");
+                if (client !== player || sampledGeneration !== generation || previous !== target) return;
+                paused = true;
+            }
+        }
+        target.detached = false;
+        target.duration = state.duration;
+        target.last = position;
+        audioPlaying = !paused;
+        meterPlaying(!paused);
+        if (normalization?.playing && volume > 0) emit("meter", { revision: meterRevision });
+        emit("state", {
+            generation, position_ms: Math.round(position), duration_ms: Math.round(state.duration),
+            paused, track: changed ? externalTrack(track, state.duration) : undefined
+        });
+    } catch (error) {
+        if (client === player && sampledGeneration === generation && target === previous && ++failedSamples >= 3) {
+            connectionLost();
+        }
+    } finally {
+        polling = false;
+    }
+}
+
+async function play(request) {
+    const signal = request.controller.signal;
+    let refresh = false;
+    for (let attempt = 0; attempt < 2; attempt++) {
+        await untilCancelled(connect(), signal);
+        const client = player;
+        const targetDevice = device;
+        if (!client || !targetDevice) throw transportError("Встроенный плеер Spotify не подключён");
+        const level = playbackVolume();
+        // A load can leave the old track audible until Spotify accepts it.
+        const transitionLevel = audioPlaying ? Math.min(level, appliedVolume) : level;
+        const [access] = await untilCancelled(
+            Promise.all([token(refresh), setPlaybackVolume(client, transitionLevel)]), signal);
+        if (signal.aborted || target !== request) return;
+        if (player !== client || device !== targetDevice) {
+            throw transportError("Устройство встроенного плеера Spotify сменилось");
+        }
+        const endpoint = new URL("https://api.spotify.com/v1/me/player/play");
+        endpoint.searchParams.set("device_id", targetDevice);
+        request.sent = true;
+        const response = await fetch(endpoint, {
+            method: "PUT",
+            headers: { Authorization: "Bearer " + access, "Content-Type": "application/json" },
+            body: JSON.stringify({ uris: [request.uri], position_ms: request.position_ms }),
+            signal: AbortSignal.any([signal, AbortSignal.timeout(12000)])
+        });
+        if (signal.aborted || target !== request) return;
+        if (response.ok) {
+            request.accepted = true;
+            request.confirmBy = Date.now() + 10000;
+            return;
+        }
+        request.sent = false;
+        if (response.status === 404) {
+            if (attempt === 0) disconnectClient();
+            else connectionLost();
+        } else if (attempt === 0 && response.status === 401) {
+            refresh = true;
+        } else {
+            throw new Error(response.status === 403
+                ? "Spotify отклонил запуск. Проверь Premium, доступ аккаунта и права приложения"
+                : "Spotify Web API вернул HTTP " + response.status);
+        }
+    }
+}
+
+async function startRequest(command, managed = true) {
+    measureTrack(command.uri);
+    const request = { ...command, controller: new AbortController(),
+        accepted: false, started: false, managed, last: command.position_ms, duration: 0 };
+    target = request;
+    stopping = false;
+    try {
+        await play(request);
+    } catch (error) {
+        if (target === request && webKitError(error)) {
+            emit("web_view_stopped");
+        } else if (target === request && (error.name === "SpotifyConnectionError" ||
+            request.sent && (error.name === "TimeoutError" || error.name === "TypeError"))) {
+            connectionLost();
+        } else {
+            failRequest(request, error);
+        }
+    }
+}
+
+async function handle(command) {
+    if (command.generation !== generation) return;
+    switch (command.type) {
+        case "load":
+            await startRequest(command);
+            break;
+        case "stop":
+            target = null;
+            if (player && device) {
+                stopping = true;
+                try {
+                    await deadline(player.pause(), 3000, "Spotify не подтвердил паузу");
+                    audioPlaying = false;
+                } catch (_) {
+                    disconnectClient();
+                    scheduleReconnect();
+                }
+            }
+            break;
+        case "pause":
+            if (!target) return;
+            target.paused = command.paused;
+            if (command.paused) meterPlaying(false);
+            if (target.started && player && device) {
+                await deadline(command.paused ? player.pause() : player.resume(), 3000, "Spotify не ответил");
+            }
+            break;
+        case "seek":
+            if (!target?.started) return;
+            resetMeter();
+            target.last = command.position_ms;
+            if (!player || !device) return;
+            await deadline(player.seek(command.position_ms), 3000, "Spotify не ответил");
+            break;
+        case "volume":
+            if (player && device) await setPlaybackVolume(player);
+            break;
+    }
+}
+
+window.receive = command => {
+    if (command.type === "retire") {
+        keepConnected = false;
+        clearTimeout(retryTimer);
+        retryTimer = null;
+        target?.controller?.abort();
+        target = null;
+        disconnectClient();
+        emit("retired");
+        return;
+    }
+    if (command.type === "token") {
+        const waiter = tokenWaiter;
+        if (!waiter || waiter.request_id !== command.request_id) return;
+        tokenWaiter = null;
+        clearTimeout(waiter.timer);
+        if (command.error) waiter.reject(new Error(command.error));
+        else waiter.resolve(command.token);
+        return;
+    }
+    if (command.generation < generation) return;
+    if (command.type === "warm" || command.type === "load") {
+        keepConnected = true;
+        volume = command.volume;
+    }
+    if (command.type === "warm") {
+        generation = command.generation;
+        void connect().catch(() => scheduleReconnect());
+        return;
+    }
+    if (command.type === "select" || command.type === "load" || command.type === "stop") {
+        generation = command.generation;
+        normalization = null;
+        resetMeter();
+        retirePendingRequest();
+        stopping = true;
+    }
+    if (command.type === "select") return;
+    if (command.type === "volume") {
+        volume = command.volume;
+        resetMeter();
+    }
+    queue = queue.then(() => handle(command)).catch(error => {
+        if (command.generation !== generation) return;
+        if (webKitError(error)) emit("web_view_stopped");
+        else if (target && error.name === "SpotifyConnectionError") connectionLost();
+        else emit("failed", { generation, message: error.message });
+    });
+};
+window.addEventListener("online", () => {
+    if (keepConnected && !device) void connect().catch(() => scheduleReconnect());
+});
+setInterval(sample, 250);
+setInterval(() => emit("heartbeat"), 4000);
+emit("page_ready");
+</script>

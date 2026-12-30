@@ -1,0 +1,12 @@
+/target
+
+# Ключи и входы в аккаунты
+keys.env
+*.env
+soundcloud_app.json
+soundcloud_oauth.json
+spotify-web-refresh.json
+
+# Архивы и служебное
+*.zip
+.DS_Store
